@@ -18,6 +18,21 @@ getTopThree path = do
     putStrLn ("Product: " ++ (show product))
     return ()
 
+------------------------------
+-- PART 2 SOLUTION FUNCTION --
+------------------------------
+getBottomThree :: FilePath -> IO ()
+getBottomThree path = do
+    rawData <- readFile path
+    let nums = filterInvalid (map readAsInteger (map unpack (split (=='\n') (pack rawData))))
+        sortedHist = quicksort (\ (ka, va) (kb, vb) -> va < vb) (histogram nums)
+        botThree = take 3 sortedHist
+        product = foldr (\ (k, v) acc -> k * acc) 1 botThree
+    putStrLn "Bottom 3 IDs:"
+    putStr (foldr (\ x acc -> x ++ acc) "" (map (\ (k, v) -> "  " ++ (show k) ++ " (" ++ (show v) ++ " times)\n") botThree))
+    putStrLn ("Product: " ++ (show product))
+    return ()
+
 -- Performs quicksort on a list, using the given comparator
 -- Adapted from section 2.4.1 of https://www.haskell.org/tutorial/goodies.html
 quicksort :: (Ord a) => (a -> a -> Bool) -> [a] -> [a]
