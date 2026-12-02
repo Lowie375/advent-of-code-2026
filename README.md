@@ -16,6 +16,8 @@ Puzzle inputs are not provided, per [Advent of Code copyright guidelines](https:
 **DAY 01 (Dusty Shed)**: [`01-dusty-shed.hs`](src/01-dusty-shed.hs)
 - Part 1: [`getTopThree`](src/01-dusty-shed.hs#L9)
 - Part 2: [`getBottomThree`](src/01-dusty-shed.hs#L24)
+
 **DAY 02 (Fulminating Farmland)**: [`02-farmland.hs`](src/02-farmland.hs)
 - Part 1: [`travel`](src/02-farmland.hs#L6)
 - Part 2: [`travelGreedy`](src/02-farmland.hs#L16)
+
