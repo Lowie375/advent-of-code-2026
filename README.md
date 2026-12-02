@@ -6,8 +6,8 @@ All content in this repository is licensed under [AGPL-3.0](LICENSE), the full t
 
 ## Overview
 
-All puzzle-solving code is located in `src` - one day of puzzles per file.  
-Code is intended to be run using a Haskell interpreter of choice. The functions that need to be run to solve each puzzle are marked in each file, and also listed below.
+All puzzle-solving code is located in `src`, and is self-contained. One day of puzzles per file, one file per day of puzzles.  
+Code is intended to be run using a Haskell interpreter of the user's choice. The functions that need to be run to solve each puzzle are marked in each file, and are also listed below.
 
 Puzzle inputs are not provided, per [Advent of Code copyright guidelines](https://adventofcode.com/2026/about#faq_copying). If you'd like to try out the code in this repository yourself, you should generate your own input files on the Advent of Code website.
 
@@ -17,5 +17,5 @@ Puzzle inputs are not provided, per [Advent of Code copyright guidelines](https:
 - Part 1: [`getTopThree`](src/01-dusty-shed.hs#L9)
 - Part 2: [`getBottomThree`](src/01-dusty-shed.hs#L24)
 **DAY 02 (Fulminating Farmland)**: [`02-farmland.hs`](src/02-farmland.hs)
-- Part 1: [`travel`](src/02-farmland.hs#L4)
-- Part 2: INCOMPLETE
+- Part 1: [`travel`](src/02-farmland.hs#L6)
+- Part 2: [`travelGreedy`](src/02-farmland.hs#L16)
