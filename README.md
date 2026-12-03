@@ -21,3 +21,6 @@ Puzzle inputs are not provided, per [Advent of Code copyright guidelines](https:
 - Part 1: [`travel`](src/02-farmland.hs#L6)
 - Part 2: [`travelGreedy`](src/02-farmland.hs#L16)
 
+**DAY 03 (Foggy Forest)**: [`03-forest.hs`](src/03-forest.hs)
+- Part 1: [`findSquares`](src/03-forest.hs#L4)
+- Part 2: INCOMPLETE
