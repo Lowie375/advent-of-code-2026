@@ -1,12 +1,23 @@
 ------------------------------
 -- PART 1 SOLUTION FUNCTION --
 ------------------------------
+findAlignedSquares :: FilePath -> IO ()
+findAlignedSquares path = do
+    rawData <- readFile path
+    let coords = reverse (readTrees rawData)
+        squares = countAlignedSquares coords
+    putStrLn ("Found " ++ (show squares) ++ " grid-aligned squares")
+    return ()
+
+------------------------------
+-- PART 2 SOLUTION FUNCTION --
+------------------------------
 findSquares :: FilePath -> IO ()
 findSquares path = do
     rawData <- readFile path
     let coords = reverse (readTrees rawData)
         squares = countSquares coords
-    putStrLn ("Found " ++ (show squares) ++ " tree squares")
+    putStrLn ("Found " ++ (show squares) ++ " squares")
     return ()
 
 -- Creates a list of coordinates containing a tree ("#")
@@ -20,18 +31,38 @@ readTreesHelper l x y (c:cs)
     | c == '\n' = readTreesHelper l 0 (y+1) cs
     | otherwise = readTreesHelper l (x+1) y cs
 
--- Counts the number of squares in a grid
-countSquares :: [(Integer, Integer)] -> Integer
-countSquares [] = 0
-countSquares ((x, y):rest) = 
+-- Counts the number of grid-aligned squares in a grid
+countAlignedSquares :: [(Integer, Integer)] -> Integer
+countAlignedSquares [] = 0
+countAlignedSquares ((x, y):rest) = 
     let line = filter (\ (i, j) -> j == y && i > x) rest
-    in (countSquaresHelper (x, y) line rest) + (countSquares rest)
+    in (countAlignedSquaresHelper (x, y) line rest) + (countAlignedSquares rest)
 
-countSquaresHelper :: (Integer, Integer) -> [(Integer, Integer)] -> [(Integer, Integer)] -> Integer
-countSquaresHelper _ [] _ = 0
-countSquaresHelper (x, y) ((a, b):line) rest
-    | (length matches) == 2 = 1 + (countSquaresHelper (x, y) line rest)
-    | otherwise = countSquaresHelper (x, y) line rest
+countAlignedSquaresHelper :: (Integer, Integer) -> [(Integer, Integer)] -> [(Integer, Integer)] -> Integer
+countAlignedSquaresHelper _ [] _ = 0
+countAlignedSquaresHelper (x, y) ((a, b):line) rest
+    | (length matches) == 2 = 1 + (countAlignedSquaresHelper (x, y) line rest)
+    | otherwise = countAlignedSquaresHelper (x, y) line rest
     where
         delta = a - x
         matches = filter (\ (i, j) -> j == (y+delta) && (i == x || i == a)) rest
+
+-- Counts the total number of squares in a grid, regardless of grid alignment
+countSquares :: [(Integer, Integer)] -> Integer
+countSquares [] = 0
+countSquares ((x, y):rest) = 
+    let quad = filter (\ (i, j) -> j >= y && i > x) rest
+    in (countSquaresHelper (x, y) quad rest) + (countSquares rest)
+
+countSquaresHelper :: (Integer, Integer) -> [(Integer, Integer)] -> [(Integer, Integer)] -> Integer
+countSquaresHelper _ [] _ = 0
+countSquaresHelper (x, y) ((a, b):quad) rest
+    | (length matches) == 2 = 1 + (countSquaresHelper (x, y) quad rest)
+    | otherwise = countSquaresHelper (x, y) quad rest
+    where
+        dx = a - x
+        dy = b - y
+        matches = filter (\ (i, j) -> (i == (a-dy) && j == (b+dx)) || (i == (x-dy) && j == (y+dx))) rest
+
+-- compute taxicab dist to ALL unconsidered points (not just those on line)
+-- use same filter, w/ that taxicab distance
