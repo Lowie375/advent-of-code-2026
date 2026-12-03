@@ -23,4 +23,4 @@ Puzzle inputs are not provided, per [Advent of Code copyright guidelines](https:
 
 **DAY 03 (Foggy Forest)**: [`03-forest.hs`](src/03-forest.hs)
 - Part 1: [`findAlignedSquares`](src/03-forest.hs#L4)
-- Part 2: [`findSquares`](src/03-forest.hs#L15) (SLOW)
+- Part 2: [`findSquares`](src/03-forest.hs#L15) (SLOW, but correct)
