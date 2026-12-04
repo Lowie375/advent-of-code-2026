@@ -27,4 +27,4 @@ Puzzle inputs are not provided, per [Advent of Code copyright guidelines](https:
 
 **DAY 04 (Perilous Pier)**: [`04-pier.hs`](src/04-pier.hs)
 - Part 1: [`replaceBarcodes`](src/04-pier.hs#L6)
-- Part 2: INCOMPLETE
+- Part 2: [`replaceFullBarcode`](src/04-pier.hs#L17)

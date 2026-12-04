@@ -11,7 +11,19 @@ replaceBarcodes path = do
     putStrLn ("Total instruction cost: " ++ (show cost))
     return ()
 
--- Finds the minimum instructionn length needed to properly represent a barcode
+------------------------------
+-- PART 2 SOLUTION FUNCTION --
+------------------------------
+replaceFullBarcode :: FilePath -> IO ()
+replaceFullBarcode path = do
+    rawData <- readFile path
+    let lines = split (=='\n') rawData
+        barcode = concat lines
+        cost = bestInstructionLength barcode
+    putStrLn ("Instruction cost: " ++ (show cost))
+    return ()
+
+-- Finds the minimum instruction length needed to properly represent a barcode
 bestInstructionLength :: [Char] -> Integer
 bestInstructionLength = bestInstructionLengthHelper 1
 
@@ -46,21 +58,3 @@ split cond (c:cs)
 -- Creates a string of question marks of the given length
 qString :: Integer -> [Char]
 qString n = ['?' | _ <- [1..n]]
-
--- Replaces occurrences of element x in a list with element y
---replace :: (Eq t) => t -> t -> [t] -> [t]
---replace _ _ [] = []
---replace x y (l:ls)
---    | l == x    = y:(replace x y ls)
---    | otherwise = l:(replace x y ls)
-
--- Fills unknown instructions to complete an instruction set
---fillUnknowns :: [Char] -> [Char]
---fillUnknowns ins = replace '?' (findFiller ins) ins
-
--- Finds a safe filler character to use for unknown instructions in an instruction set
---findFiller :: [Char] -> Char
---findFiller [] = 'g'
---findFiller (i:is)
---    | i == '?'  = findFiller is
---    | otherwise = i
