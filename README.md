@@ -28,3 +28,7 @@ Puzzle inputs are not provided, per [Advent of Code copyright guidelines](https:
 **DAY 04 (Perilous Pier)**: [`04-pier.hs`](src/04-pier.hs)
 - Part 1: [`replaceBarcodes`](src/04-pier.hs#L6)
 - Part 2: [`replaceFullBarcode`](src/04-pier.hs#L17)
+
+**DAY 05 (Rhythmic Factory)**: [`05-factory.hs`](src/05-factory.hs)
+- Part 1: [`threeButtonNumbers`](src/05-factory.hs#L6)
+- Part 2: INCOMPLETE
