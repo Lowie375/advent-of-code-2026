@@ -15,12 +15,37 @@ threeButtonNumbers path = do
     putStrLn ("Sum: " ++ show total)
     return ()
 
+------------------------------
+-- PART 2 SOLUTION FUNCTION --
+------------------------------
+reachableNumbers :: FilePath -> IO ()
+reachableNumbers path = do
+    rawData <- readFile path
+    let rawIns = (splitList (==' ') rawData)
+        cleanIns = Prelude.map (\ s -> ((Prelude.drop 1) . (Prelude.take (length s - 1))) s) rawIns
+        ins = Prelude.map parseInstruction cleanIns
+        reachable = applyInstructionsInf ins empty (singleton 0)
+        total = Data.Set.foldr (\ x acc -> x + acc) 0 reachable
+    putStrLn ("Found " ++ show (Data.Set.size reachable) ++ " numbers")
+    putStrLn ("Sum: " ++ show total)
+    return ()
+
 -- Recursively applies all instructions to all numbers in a set x times
 applyInstructions :: Integer -> [(Integer -> Integer)] -> Set Integer -> Set Integer
 applyInstructions 0 _ set = set
 applyInstructions x ins set = union set (applyInstructions (x-1) ins newSet)
     where
         newSet = unions (Prelude.map (\ i -> Data.Set.map i set) ins)
+
+-- Recursively applies all instructions to all numbers in a set until no new numbers are found
+applyInstructionsInf :: [(Integer -> Integer)] -> Set Integer -> Set Integer -> Set Integer
+applyInstructionsInf ins visited set
+    | Data.Set.null set = visited
+    | otherwise = (applyInstructionsInf ins newVisited newSet)
+    where
+        reached = unions (Prelude.map (\ i -> Data.Set.map i set) ins)
+        newVisited = (union visited set)
+        newSet = difference (Data.Set.filter (\ i -> i < 10000) reached) newVisited       
 
 -- Parses a text instruction into a usable function
 parseInstruction :: [Char] -> (Integer -> Integer)
