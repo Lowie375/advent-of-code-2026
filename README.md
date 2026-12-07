@@ -35,4 +35,4 @@ Puzzle inputs are not provided, per [Advent of Code copyright guidelines](https:
 
 **DAY 06 (Obscured Airfield)**: [`06-airfield.hs`](src/06-airfield.hs)
 - Part 1: [`findMiddleLight`](src/06-airfield.hs#L10)
-- PArt 2: INCOMPLETE
+- PArt 2: [`findLightPosition`](src/06-airfield.hs#L32) (INCOMPLETE)
