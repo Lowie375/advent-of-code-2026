@@ -32,3 +32,7 @@ Puzzle inputs are not provided, per [Advent of Code copyright guidelines](https:
 **DAY 05 (Rhythmic Factory)**: [`05-factory.hs`](src/05-factory.hs)
 - Part 1: [`threeButtonNumbers`](src/05-factory.hs#L6)
 - Part 2: [`reachableNumbers`](src/05-factory.hs#L21)
+
+**DAY 06 (Obscured Airfield)**: [`06-airfield.hs`](src/06-airfield.hs)
+- Part 1: [`findMiddleLight`](src/06-airfield.hs#L10)
+- PArt 2: INCOMPLETE
